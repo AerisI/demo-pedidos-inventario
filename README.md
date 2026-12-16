@@ -1,9 +1,11 @@
 # Demo: pedidos e inventario para tiendas
 
+[![CI](https://github.com/AerisI/demo-pedidos-inventario/actions/workflows/ci.yml/badge.svg)](https://github.com/AerisI/demo-pedidos-inventario/actions/workflows/ci.yml)
+
 Aplicación de ejemplo para una cadena de tiendas: gestión de pedidos, control de inventario por tienda, alertas de stock mínimo y reposición con un proveedor externo. Está pensada como muestra técnica: Java 21, Spring Boot 3 con APIs Jakarta EE, lógica de negocio crítica en paquetes **PL/SQL** sobre Oracle, integración **REST** y **SOAP**, pruebas unitarias y de integración, y documentación.
 
 - Demo público: <!-- URL_DEMO_PUBLICO: pegar aquí el enlace cuando esté desplegado -->
-- Repositorio: <!-- URL_REPOSITORIO: pegar aquí el enlace del repositorio público -->
+- Repositorio: <https://github.com/AerisI/demo-pedidos-inventario>
 
 ## Estado de verificación
 
@@ -16,10 +18,10 @@ Verificado en local (Windows 11, Docker Desktop, 16 de diciembre de 2026):
 - SOAP: `/ws/disponibilidad?wsdl` publicado; la operación `consultarDisponibilidad` responde y un producto inexistente devuelve un SOAP Fault tipado `RecursoNoEncontrado`.
 - Swagger UI y las cuatro pantallas web responden 200 con datos reales.
 - `docker compose -f docker-compose.prod.yml up --build`: la imagen se construye, la app corre como usuario sin privilegios `tienda` con límite de 768 MiB y solo publica el puerto 8080. Consumo observado en reposo: app unos 512 MiB, Oracle unos 2,4 GiB, WireMock unos 127 MiB.
+- CI en GitHub Actions: `./mvnw -B verify` pasa en `ubuntu-latest` (84 pruebas + 23 de integración con Testcontainers) y publica el reporte de JaCoCo como artefacto.
 
 Pendiente de verificar:
 
-- La ejecución del flujo de CI en GitHub Actions (requiere el repositorio público).
 - La interfaz web recorrida a mano en el navegador (crear y confirmar un pedido desde los formularios).
 
 ## Pantallas
