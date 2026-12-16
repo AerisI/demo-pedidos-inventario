@@ -1,0 +1,24 @@
+# Perfil "demo": despliegue público gratuito sin Oracle (p. ej. Render free, 512 MB).
+# Usa H2 en memoria en modo Oracle y los adaptadores Java de com.demo.tienda.adapters.demo
+# en lugar de los paquetes PL/SQL. Los datos se reinician en cada arranque.
+# La versión de referencia (Oracle + PL/SQL) es el perfil por defecto.
+
+server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:tienda;MODE=Oracle;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+    hikari:
+      maximum-pool-size: 3
+  jpa:
+    hibernate:
+      # H2 traduce NUMBER sin precisión a DECFLOAT y la validación estricta falla.
+      # El mapeo ya se valida contra Oracle real en el perfil por defecto y en el CI.
+      ddl-auto: none
+  flyway:
+    # V1..V3 (esquema, índices y semilla) son compatibles con H2; V4 y V5 son PL/SQL.
+    target: "3"

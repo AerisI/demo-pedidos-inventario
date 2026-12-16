@@ -9,6 +9,7 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.simple.SimpleJdbcCall;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
  * consultas directas a STOCK y ALERTA_STOCK.
  */
 @Repository
+@Profile("!demo")
 public class InventarioPlsqlAdapter implements InventarioPort {
 
     private static final String PAQUETE = "PKG_INVENTARIO";

@@ -133,6 +133,22 @@ docker compose -f docker-compose.prod.yml up --build
 
 Levanta `app` (puerto 8080), `oracle` y `proveedor`; solo `app` publica puerto. Las contraseñas llegan por `.env`. El límite de memoria de `app` se ajusta con `APP_MEM_LIMIT` (por defecto 768m).
 
+### Perfil `demo` (sin Oracle, para el demo público)
+
+El demo público corre en un plan gratuito de 512 MB, donde Oracle no cabe. Para eso existe el perfil `demo`:
+
+- Base de datos H2 en memoria en modo Oracle, con las mismas migraciones V1 a V3 (esquema, índices y datos semilla). Los datos se reinician en cada arranque.
+- En lugar de los paquetes PL/SQL, los puertos `InventarioPort` y `ProcesamientoPedidoPort` se implementan con adaptadores Java en `adapters/demo`, que replican las mismas reglas (bloqueo de stock, IVA del 19 %, alertas, transiciones). El proveedor externo se sustituye por uno simulado.
+- El dominio, los casos de uso y los puntos de entrada son exactamente los mismos: solo cambian los adaptadores, que es lo que permite la arquitectura hexagonal.
+- `PerfilDemoTest` recorre las reglas de negocio con este perfil, y las pruebas `*IT` siguen cubriendo el PL/SQL real en Oracle.
+
+```bash
+docker build -t tienda .
+docker run -p 8080:8080 -e SPRING_PROFILES_ACTIVE=demo -e JAVA_OPTS="-Xmx256m -XX:+UseSerialGC" tienda
+```
+
+Medido con 512 MB y 0,1 CPU: unos 260 MiB de memoria y alrededor de 90 s de arranque.
+
 ## Enlaces útiles (con la aplicación en marcha)
 
 | Qué | URL |
