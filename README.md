@@ -11,14 +11,14 @@ Aplicación de ejemplo para una cadena de tiendas: gestión de pedidos, control 
 
 Verificado en local (Windows 11, Docker Desktop, 16 de diciembre de 2026):
 
-- `./mvnw verify` pasa: 84 pruebas unitarias y de capa web (surefire) y 23 pruebas de integración `*IT` contra Oracle Free real con Testcontainers (failsafe). Genera el reporte de JaCoCo en `target/site/jacoco`.
+- `./mvnw verify` pasa: 90 pruebas unitarias, de capa web y del perfil `demo` (surefire) y 23 pruebas de integración `*IT` contra Oracle Free real con Testcontainers (failsafe). Genera el reporte de JaCoCo en `target/site/jacoco`.
 - `docker compose up -d`: Oracle queda `healthy` y el proveedor simulado responde 201 a `POST /api/reposiciones`.
 - La aplicación arranca contra ese Oracle: Flyway aplica V1 a V5, los paquetes PL/SQL compilan, Hibernate valida el esquema (`ddl-auto=validate`) y `/actuator/health` responde `UP`.
 - Flujo completo por API contra datos reales: crear un pedido (201), confirmarlo (total con IVA del 19 % calculado en PL/SQL y stock descontado), confirmarlo otra vez (409), cancelarlo (stock devuelto), confirmar sin stock (409 sin cambios parciales), alerta creada al bajar del mínimo y cerrada al registrar la recepción, reposición al proveedor (201), 404 y 400 en formato ProblemDetail.
 - SOAP: `/ws/disponibilidad?wsdl` publicado; la operación `consultarDisponibilidad` responde y un producto inexistente devuelve un SOAP Fault tipado `RecursoNoEncontrado`.
 - Swagger UI y las cuatro pantallas web responden 200 con datos reales.
 - `docker compose -f docker-compose.prod.yml up --build`: la imagen se construye, la app corre como usuario sin privilegios `tienda` con límite de 768 MiB y solo publica el puerto 8080. Consumo observado en reposo: app unos 512 MiB, Oracle unos 2,4 GiB, WireMock unos 127 MiB.
-- CI en GitHub Actions: `./mvnw -B verify` pasa en `ubuntu-latest` (84 pruebas + 23 de integración con Testcontainers) y publica el reporte de JaCoCo como artefacto.
+- CI en GitHub Actions: `./mvnw -B verify` pasa en `ubuntu-latest` (90 pruebas + 23 de integración con Testcontainers) y publica el reporte de JaCoCo como artefacto.
 
 Pendiente de verificar:
 

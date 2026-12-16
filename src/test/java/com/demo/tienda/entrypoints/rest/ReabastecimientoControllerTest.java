@@ -72,6 +72,40 @@ class ReabastecimientoControllerTest {
                 .andExpect(jsonPath("$.status").value(404));
     }
 
+    /** Imita la excepción del adaptador del proveedor sin importar la capa de adaptadores. */
+    static class ServicioNoDisponibleException extends RuntimeException {
+        ServicioNoDisponibleException(String mensaje) {
+            super(mensaje);
+        }
+    }
+
+    @Test
+    @DisplayName("POST /api/reposiciones con el proveedor caído devuelve 503 ProblemDetail")
+    void solicitarConProveedorCaidoDevuelve503() throws Exception {
+        when(reabastecimiento.solicitar(5L, 1L, 50))
+                .thenThrow(new ServicioNoDisponibleException("timeout de lectura"));
+
+        mvc.perform(post("/api/reposiciones").contentType(MediaType.APPLICATION_JSON).content(CUERPO_VALIDO))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value(503))
+                .andExpect(jsonPath("$.detail").value(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("timeout"))));
+    }
+
+    @Test
+    @DisplayName("Un error inesperado devuelve 500 genérico sin exponer el detalle interno")
+    void errorInesperadoDevuelve500Generico() throws Exception {
+        when(reabastecimiento.solicitar(5L, 1L, 50))
+                .thenThrow(new IllegalStateException("ORA-00942: table or view does not exist"));
+
+        mvc.perform(post("/api/reposiciones").contentType(MediaType.APPLICATION_JSON).content(CUERPO_VALIDO))
+                .andExpect(status().isInternalServerError())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value(500))
+                .andExpect(jsonPath("$.detail").value("Error interno"));
+    }
+
     @Test
     @DisplayName("POST /api/reposiciones/recepcion devuelve 204 y delega en el caso de uso")
     void recepcionDevuelve204() throws Exception {
