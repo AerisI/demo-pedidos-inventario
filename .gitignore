@@ -1,0 +1,36 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+dependency-reduced-pom.xml
+
+# Java
+*.class
+*.log
+*.jar
+*.war
+hs_err_pid*
+
+# Secretos y entorno
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+*.swp
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Notas privadas (no publicar)
+HANDOFF.md
+docs/plan-*.md

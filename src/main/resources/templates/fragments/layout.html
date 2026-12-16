@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:fragment="cabeza(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' - Tienda'">Tienda</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header th:fragment="navegacion(activo)" class="barra">
+    <span class="marca">Tienda</span>
+    <nav>
+        <a th:href="@{/}" th:classappend="${activo == 'inicio'} ? 'activo'">Resumen</a>
+        <a th:href="@{/web/pedidos}" th:classappend="${activo == 'pedidos'} ? 'activo'">Pedidos</a>
+        <a th:href="@{/web/inventario}" th:classappend="${activo == 'inventario'} ? 'activo'">Inventario</a>
+        <a th:href="@{/web/alertas}" th:classappend="${activo == 'alertas'} ? 'activo'">Alertas</a>
+    </nav>
+    <nav class="externos">
+        <a th:href="@{/swagger-ui.html}">API REST</a>
+        <a th:href="@{/ws/disponibilidad(wsdl)}">SOAP (WSDL)</a>
+    </nav>
+</header>
+
+<!-- Aviso de resultado: mensaje de exito o error de negocio -->
+<div th:fragment="avisos">
+    <p class="aviso exito" th:if="${mensaje}" th:text="${mensaje}"></p>
+    <p class="aviso error" th:if="${error}" th:text="${error}"></p>
+</div>
+
+<!-- Selector de tienda: recarga la pagina con ?tiendaId= -->
+<form th:fragment="selectorTienda(tiendas, tiendaId)" method="get" class="selector">
+    <label for="tiendaId">Tienda</label>
+    <select id="tiendaId" name="tiendaId" onchange="this.form.submit()">
+        <option th:each="t : ${tiendas}" th:value="${t.id}" th:text="${t.nombre} + ' (' + ${t.ciudad} + ')'"
+                th:selected="${t.id == tiendaId}"></option>
+    </select>
+    <noscript><button type="submit">Ver</button></noscript>
+</form>
+</body>
+</html>

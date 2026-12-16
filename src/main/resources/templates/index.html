@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabeza('Resumen')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navegacion(${activo})}"></header>
+<main>
+    <h1>Resumen</h1>
+    <div th:replace="~{fragments/layout :: avisos}"></div>
+    <div th:replace="~{fragments/layout :: selectorTienda(${tiendas}, ${tiendaId})}"></div>
+
+    <section class="tarjetas" th:if="${tiendaId != null}">
+        <a class="tarjeta" th:each="e : ${pedidosPorEstado}"
+           th:href="@{/web/pedidos(tiendaId=${tiendaId})}">
+            <span class="cifra" th:text="${e.value}">0</span>
+            <span class="etiqueta" th:text="'Pedidos ' + ${#strings.toLowerCase(e.key.name())}">Pedidos</span>
+        </a>
+        <a class="tarjeta" th:classappend="${totalAlertas > 0} ? 'peligro'" th:href="@{/web/alertas}">
+            <span class="cifra" th:text="${totalAlertas}">0</span>
+            <span class="etiqueta">Alertas de stock abiertas</span>
+        </a>
+    </section>
+    <p th:if="${tiendaId == null}">No hay tiendas registradas.</p>
+</main>
+</body>
+</html>

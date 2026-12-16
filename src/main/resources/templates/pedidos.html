@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabeza('Pedidos')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navegacion(${activo})}"></header>
+<main>
+    <h1>Pedidos</h1>
+    <div th:replace="~{fragments/layout :: avisos}"></div>
+    <div th:replace="~{fragments/layout :: selectorTienda(${tiendas}, ${tiendaId})}"></div>
+
+    <section th:if="${tiendaId != null}">
+        <h2>Pedidos de la tienda</h2>
+        <table>
+            <thead>
+            <tr><th>N.o</th><th>Estado</th><th>Productos</th><th>Total</th><th>Creado</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${pedidos}">
+                <td th:text="${p.id}">1</td>
+                <td><span class="etiqueta-estado" th:classappend="${p.estado}" th:text="${p.estado}">CREADO</span></td>
+                <td th:text="${p.lineas}">-</td>
+                <td th:text="${p.total}">-</td>
+                <td th:text="${p.creado}">-</td>
+                <td class="acciones">
+                    <form th:if="${p.puedeConfirmar}" th:action="@{/web/pedidos/{id}/confirmar(id=${p.id})}" method="post">
+                        <input type="hidden" name="tiendaId" th:value="${tiendaId}">
+                        <button type="submit">Confirmar</button>
+                    </form>
+                    <form th:if="${p.puedeCancelar}" th:action="@{/web/pedidos/{id}/cancelar(id=${p.id})}" method="post">
+                        <input type="hidden" name="tiendaId" th:value="${tiendaId}">
+                        <button type="submit" class="secundario">Cancelar</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(pedidos)}"><td colspan="6" class="vacio">Esta tienda aun no tiene pedidos.</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Nuevo pedido</h2>
+        <p class="ayuda">Indique la cantidad de cada producto que desea pedir; deje 0 en los que no necesite.</p>
+        <form th:action="@{/web/pedidos}" method="post">
+            <input type="hidden" name="tiendaId" th:value="${tiendaId}">
+            <table>
+                <thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th></tr></thead>
+                <tbody>
+                <tr th:each="pr : ${productos}">
+                    <td th:text="${pr.nombre} + ' (' + ${pr.sku} + ')'">Producto</td>
+                    <td th:text="${pr.precio}">0</td>
+                    <td>
+                        <input type="hidden" name="productoId" th:value="${pr.id}">
+                        <input type="number" name="cantidad" min="0" value="0" class="cantidad">
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <button type="submit">Crear pedido</button>
+        </form>
+    </section>
+    <p th:if="${tiendaId == null}">No hay tiendas registradas.</p>
+</main>
+</body>
+</html>

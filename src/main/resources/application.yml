@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: tienda
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+# Servicios SOAP publicados por CXF (p. ej. /ws/disponibilidad?wsdl)
+cxf:
+  path: /ws
+
+# Cliente del proveedor externo
+proveedor:
+  base-url: ${PROVEEDOR_URL:http://localhost:8089}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

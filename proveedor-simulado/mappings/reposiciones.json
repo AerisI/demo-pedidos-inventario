@@ -1,0 +1,17 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/api/reposiciones"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "numeroOrden": "ORD-0001",
+      "estado": "ACEPTADA",
+      "diasEntrega": 3
+    }
+  }
+}

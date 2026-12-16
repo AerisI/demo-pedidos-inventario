@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabeza('Alertas')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navegacion(${activo})}"></header>
+<main>
+    <h1>Alertas de stock</h1>
+    <div th:replace="~{fragments/layout :: avisos}"></div>
+    <table>
+        <thead>
+        <tr><th>Tienda</th><th>Producto</th><th>Existencias</th><th>Minimo</th><th>Desde</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="a : ${alertas}" class="bajo-minimo">
+            <td th:text="${a.tienda}">Tienda</td>
+            <td th:text="${a.producto}">Producto</td>
+            <td th:text="${a.cantidadActual}">0</td>
+            <td th:text="${a.stockMinimo}">0</td>
+            <td th:text="${a.creada}">-</td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(alertas)}"><td colspan="5" class="vacio">No hay alertas abiertas.</td></tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

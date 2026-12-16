@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabeza('Inventario')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navegacion(${activo})}"></header>
+<main>
+    <h1>Inventario</h1>
+    <div th:replace="~{fragments/layout :: avisos}"></div>
+    <div th:replace="~{fragments/layout :: selectorTienda(${tiendas}, ${tiendaId})}"></div>
+
+    <section th:if="${tiendaId != null}">
+        <table>
+            <thead>
+            <tr><th>Producto</th><th>SKU</th><th>Existencias</th><th>Reposicion</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="f : ${filas}" th:classappend="${f.bajoMinimo} ? 'bajo-minimo'">
+                <td th:text="${f.nombre}">Producto</td>
+                <td th:text="${f.sku}">SKU</td>
+                <td>
+                    <span th:text="${f.cantidad}">0</span>
+                    <span class="insignia" th:if="${f.bajoMinimo}">Bajo minimo</span>
+                </td>
+                <td>
+                    <form th:action="@{/web/inventario/reposicion}" method="post" class="en-linea">
+                        <input type="hidden" name="tiendaId" th:value="${tiendaId}">
+                        <input type="hidden" name="productoId" th:value="${f.productoId}">
+                        <input type="number" name="cantidad" min="1" value="10" class="cantidad">
+                        <button type="submit">Pedir reposicion</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(filas)}"><td colspan="4" class="vacio">Sin existencias registradas.</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <p th:if="${tiendaId == null}">No hay tiendas registradas.</p>
+</main>
+</body>
+</html>

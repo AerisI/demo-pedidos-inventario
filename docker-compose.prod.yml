@@ -1,0 +1,44 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?define ORACLE_PASSWORD en .env}
+      APP_USER: ${APP_USER:-tienda}
+      APP_USER_PASSWORD: ${APP_USER_PASSWORD:?define APP_USER_PASSWORD en .env}
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+
+  proveedor:
+    image: wiremock/wiremock:3.9.1
+    volumes:
+      - ./proveedor-simulado/mappings:/home/wiremock/mappings:ro
+    restart: unless-stopped
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    # Limite explicito: MaxRAMPercentage se calcula sobre este valor y no sobre la RAM del host (compartida con Oracle)
+    mem_limit: ${APP_MEM_LIMIT:-768m}
+    environment:
+      DB_URL: jdbc:oracle:thin:@oracle:1521/FREEPDB1
+      DB_USER: ${APP_USER:-tienda}
+      DB_PASSWORD: ${APP_USER_PASSWORD:?define APP_USER_PASSWORD en .env}
+      PROVEEDOR_URL: http://proveedor:8080
+      JAVA_OPTS: ${JAVA_OPTS:--XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError}
+    depends_on:
+      oracle:
+        condition: service_healthy
+      proveedor:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  oracle-data:
