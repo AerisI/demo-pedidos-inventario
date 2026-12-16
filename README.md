@@ -4,7 +4,7 @@
 
 Aplicación de ejemplo para una cadena de tiendas: gestión de pedidos, control de inventario por tienda, alertas de stock mínimo y reposición con un proveedor externo. Está pensada como muestra técnica: Java 21, Spring Boot 3 con APIs Jakarta EE, lógica de negocio crítica en paquetes **PL/SQL** sobre Oracle, integración **REST** y **SOAP**, pruebas unitarias y de integración, y documentación.
 
-- Demo público: <!-- URL_DEMO_PUBLICO: pegar aquí el enlace cuando esté desplegado -->
+- Demo público: <https://demo-pedidos-inventario.onrender.com> (plan gratuito de Render con el perfil `demo`: H2 en lugar de Oracle; tras 15 min sin uso tarda alrededor de 1 min en despertar)
 - Repositorio: <https://github.com/AerisI/demo-pedidos-inventario>
 
 ## Estado de verificación
