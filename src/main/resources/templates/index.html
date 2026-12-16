@@ -12,7 +12,7 @@
         <a class="tarjeta" th:each="e : ${pedidosPorEstado}"
            th:href="@{/web/pedidos(tiendaId=${tiendaId})}">
             <span class="cifra" th:text="${e.value}">0</span>
-            <span class="etiqueta" th:text="'Pedidos ' + ${#strings.toLowerCase(e.key.name())}">Pedidos</span>
+            <span class="etiqueta" th:text="'Pedidos ' + ${#strings.toLowerCase(e.key.name())} + 's'">Pedidos</span>
         </a>
         <a class="tarjeta" th:classappend="${totalAlertas > 0} ? 'peligro'" th:href="@{/web/alertas}">
             <span class="cifra" th:text="${totalAlertas}">0</span>

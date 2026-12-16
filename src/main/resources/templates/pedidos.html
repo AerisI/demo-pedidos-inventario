@@ -12,7 +12,7 @@
         <h2>Pedidos de la tienda</h2>
         <table>
             <thead>
-            <tr><th>N.o</th><th>Estado</th><th>Productos</th><th>Total</th><th>Creado</th><th>Acciones</th></tr>
+            <tr><th>N.º</th><th>Estado</th><th>Productos</th><th>Total</th><th>Creado</th><th>Acciones</th></tr>
             </thead>
             <tbody>
             <tr th:each="p : ${pedidos}">
@@ -32,7 +32,7 @@
                     </form>
                 </td>
             </tr>
-            <tr th:if="${#lists.isEmpty(pedidos)}"><td colspan="6" class="vacio">Esta tienda aun no tiene pedidos.</td></tr>
+            <tr th:if="${#lists.isEmpty(pedidos)}"><td colspan="6" class="vacio">Esta tienda aún no tiene pedidos.</td></tr>
             </tbody>
         </table>
 

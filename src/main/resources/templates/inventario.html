@@ -11,7 +11,7 @@
     <section th:if="${tiendaId != null}">
         <table>
             <thead>
-            <tr><th>Producto</th><th>SKU</th><th>Existencias</th><th>Reposicion</th></tr>
+            <tr><th>Producto</th><th>SKU</th><th>Existencias</th><th>Reposición</th></tr>
             </thead>
             <tbody>
             <tr th:each="f : ${filas}" th:classappend="${f.bajoMinimo} ? 'bajo-minimo'">
@@ -19,14 +19,14 @@
                 <td th:text="${f.sku}">SKU</td>
                 <td>
                     <span th:text="${f.cantidad}">0</span>
-                    <span class="insignia" th:if="${f.bajoMinimo}">Bajo minimo</span>
+                    <span class="insignia" th:if="${f.bajoMinimo}" title="Hay una alerta de stock sin atender para este producto">Alerta abierta</span>
                 </td>
                 <td>
                     <form th:action="@{/web/inventario/reposicion}" method="post" class="en-linea">
                         <input type="hidden" name="tiendaId" th:value="${tiendaId}">
                         <input type="hidden" name="productoId" th:value="${f.productoId}">
                         <input type="number" name="cantidad" min="1" value="10" class="cantidad">
-                        <button type="submit">Pedir reposicion</button>
+                        <button type="submit">Pedir reposición</button>
                     </form>
                 </td>
             </tr>
